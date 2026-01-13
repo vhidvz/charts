@@ -47,9 +47,9 @@ spec:
               value: "workers"
             - name: ELASTIC_APM_SERVICE_NAME
               value: "workers"
-            {{- include "hai.global.secrets" . | nindent 12 }}
-            {{- include "hai.global.environments" . | nindent 12 }}
-            {{- include "hai.global.configuration" . | nindent 12 }}
+            {{- include "mlops.global.secrets" . | nindent 12 }}
+            {{- include "mlops.global.environments" . | nindent 12 }}
+            {{- include "mlops.global.configuration" . | nindent 12 }}
           ports:
             - name: http
               containerPort: {{ .Values.global.configuration.workers.api | default 80 | int }}

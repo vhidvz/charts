@@ -2,7 +2,7 @@ enabled: false
 
 replicaCount: 3
 
-fullnameOverride: "hai-workers"
+fullnameOverride: "mlops-workers"
 
 serviceAccount:
   create: true

@@ -2,14 +2,14 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ include "hai.fullname" . }}
+  name: {{ include "mlops.fullname" . }}
   labels:
-    {{- include "hai.labels" . | nindent 4 }}
+    {{- include "mlops.labels" . | nindent 4 }}
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ include "hai.fullname" . }}
+    name: {{ include "mlops.fullname" . }}
   minReplicas: {{ .Values.autoscaling.minReplicas }}
   maxReplicas: {{ .Values.autoscaling.maxReplicas }}
   metrics:

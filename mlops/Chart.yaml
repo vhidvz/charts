@@ -1,5 +1,5 @@
 apiVersion: v2
-name: hai
+name: mlops
 description: A Helm chart for Kubernetes
 
 type: application
@@ -7,18 +7,13 @@ version: 1.0.0
 appVersion: "1.0.0"
 
 dependencies:
-  - name: services
+  - name: beat
     version: 1.0.0
-    condition: services.enabled
-    repository: file://charts/services
+    condition: beat.enabled
+    repository: file://charts/beat
   - name: workers
     version: 1.0.0
     condition: workers.enabled
     repository: file://charts/workers
-
-  - name: assets
-    version: 1.0.0
-    condition: assets.enabled
-    repository: file://charts/assets
 
 icon: https://avatars.githubusercontent.com/u/207422183?s=200&v=4
