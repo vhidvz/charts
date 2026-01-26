@@ -1,7 +1,9 @@
 {
   "cSpell.words": [
     "automount",
+    "celerybeat",
     "lakefs",
+    "loglevel",
     "mlops",
     "nindent",
     "tolerations",

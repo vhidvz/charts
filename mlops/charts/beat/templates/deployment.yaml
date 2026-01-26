@@ -38,16 +38,9 @@ spec:
           {{- end }}
           image: "{{ .Values.global.image.repository }}:{{ .Values.global.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.global.image.pullPolicy }}
+          command: ["celery", "-A", "tasks", "beat", "--loglevel=info", "--schedule=.data/celerybeat-schedule"]
           env:
-            {{- include "platform.global.envs" . | nindent 12 }}
-          # {{- with .Values.livenessProbe }}
-          # livenessProbe:
-          #   {{- toYaml . | nindent 12 }}
-          # {{- end }}
-          # {{- with .Values.readinessProbe }}
-          # readinessProbe:
-          #   {{- toYaml . | nindent 12 }}
-          # {{- end }}
+            {{- include "mlops.global.envs" . | nindent 12 }}
           {{- with .Values.resources }}
           resources:
             {{- toYaml . | nindent 12 }}
