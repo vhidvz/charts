@@ -20,4 +20,4 @@ dependencies:
     condition: workers.enabled
     repository: file://charts/workers
 
-icon: https://avatars.githubusercontent.com/u/207422183?s=200&v=4
+icon: https://avatars.githubusercontent.com/u/124876522?s=200&v=4
