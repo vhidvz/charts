@@ -7,9 +7,9 @@ metadata:
 spec:
   type: {{ .Values.service.type }}
   ports:
-    - name: {{ (index .Values.service.ports 0).name | default "http" | quote }}
-      port: {{ (index .Values.service.ports 0).port | default 80 | int }}
-      targetPort: {{ .Values.global.configuration.flower.api | default 80 | int }}
-      protocol: {{ (index .Values.service.ports 0).protocol | default "TCP" | quote | upper }}
+    - port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}
+      protocol: TCP
+      name: http
   selector:
     {{- include "flower.selectorLabels" . | nindent 4 }}

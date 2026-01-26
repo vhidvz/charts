@@ -6,36 +6,12 @@ serviceAccount:
   create: true
   automount: true
 
-# service:
-#   type: ClusterIP
-#   port: 80
-#   targetPort: 8008
-
-# livenessProbe:
-#   httpGet:
-#     path: /status
-#     port: http
-#   initialDelaySeconds: 30
-#   periodSeconds: 10
-#   failureThreshold: 3
-
-# readinessProbe:
-#   httpGet:
-#     path: /status
-#     port: http
-#   initialDelaySeconds: 15
-#   periodSeconds: 5
-#   failureThreshold: 3
-
-ingress:
-  enabled: false
-
 autoscaling:
   enabled: false
 
 global:
   image:
-    repository: registry.wenex.org/mlops
+    repository: registry.wenex.org/vhidvz/mlops
     pullPolicy: IfNotPresent
     tag: "1.0.0"
   imagePullSecrets: []
@@ -47,9 +23,9 @@ global:
     # lakeFS Config
     # **********************
     lakefs:
-      serverEndpointUrl: "https://lakefs.wenex.org/api/v1"
-      credentialsAccessKeyId: "AKIAIOSFOLQUICKSTART"
-      credentialsSecretAccessKey: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+      serverEndpointUrl: "https://lakefs.wenex.org"
+      credentialsAccessKeyId: ""
+      credentialsSecretAccessKey: ""
     # **********************
     # Kafka Config
     # **********************
@@ -62,8 +38,8 @@ global:
       db: "lakefs"
       host: "postgres-cluster-rw.cnpg-system.svc.cluster.local"
       port: "5432"
-      user: "postgres"
-      password: "postgres"
+      user: "lakefs"
+      password: "lakefs"
     # **********************
     # Redis Config
     # **********************
@@ -82,11 +58,13 @@ global:
     # Mongodb Config
     # **********************
     mongo:
-      uri: "mongodb://user:pass@psmdb-server-psmdb-db-rs0.mongodb.svc.cluster.local/?replicaSet=rs0&authSource=admin"
+      uri: "mongodb://lakefs:lakefs@psmdb-server-psmdb-db-rs0.mongodb.svc.cluster.local/?replicaSet=rs0&authSource=admin"
 # **********************
 # Sub Charts
 # **********************
 beat:
+  enabled: false
+flower:
   enabled: false
 workers:
   enabled: false

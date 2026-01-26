@@ -8,10 +8,8 @@ serviceAccount:
 
 service:
   type: ClusterIP
-  ports:
-    - port: 5555
-      protocol: TCP
-      name: http
+  port: 80
+  targetPort: 5555
 
 livenessProbe:
   httpGet:

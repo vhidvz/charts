@@ -71,11 +71,11 @@ Create the envs variable
 # lakeFS Config
 # **********************
 - name: LAKEFS_SERVER_ENDPOINT_URL
-  value: {{ .Values.global.envs.serverEndpointUrl | default "https://lakefs.wenex.org/api/v1" | quote }}
+  value: {{ .Values.global.envs.serverEndpointUrl | default "https://lakefs.wenex.org" | quote }}
 - name: LAKEFS_CREDENTIALS_ACCESS_KEY_ID
-  value: {{ .Values.global.envs.credentialsAccessKeyId | default "AKIAIOSFOLQUICKSTART" | quote }}
+  value: {{ .Values.global.envs.credentialsAccessKeyId | quote }}
 - name: LAKEFS_CREDENTIALS_SECRET_ACCESS_KEY
-  value: {{ .Values.global.envs.credentialsSecretAccessKey | default "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY" | quote }}
+  value: {{ .Values.global.envs.credentialsSecretAccessKey | quote }}
 # **********************
 # Kafka Config
 # **********************
@@ -91,9 +91,9 @@ Create the envs variable
 - name: PG_PORT
   value: {{ .Values.global.envs.port | default "5432" | quote }}
 - name: PG_USER
-  value: {{ .Values.global.envs.user | default "postgres" | quote }}
+  value: {{ .Values.global.envs.user | default "lakefs" | quote }}
 - name: PG_PASSWORD
-  value: {{ .Values.global.envs.password | default "postgres" | quote }}
+  value: {{ .Values.global.envs.password | default "lakefs" | quote }}
 # **********************
 # Redis Config
 # **********************
@@ -116,5 +116,5 @@ Create the envs variable
 # Mongodb Config
 # **********************
 - name: MONGO_URI
-  value: {{ .Values.global.envs.uri | default "mongodb://user:pass@psmdb-server-psmdb-db-rs0.mongodb.svc.cluster.local/?replicaSet=rs0&authSource=admin" | quote }}
+  value: {{ .Values.global.envs.uri | default "mongodb://lakefs:lakefs@psmdb-server-psmdb-db-rs0.mongodb.svc.cluster.local/?replicaSet=rs0&authSource=admin" | quote }}
 {{- end }}
