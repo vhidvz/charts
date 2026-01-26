@@ -11,6 +11,10 @@ dependencies:
     version: 1.0.0
     condition: beat.enabled
     repository: file://charts/beat
+  - name: flower
+    version: 1.0.0
+    condition: flower.enabled
+    repository: file://charts/flower
   - name: workers
     version: 1.0.0
     condition: workers.enabled
