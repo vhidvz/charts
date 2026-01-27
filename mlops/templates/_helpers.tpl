@@ -71,50 +71,50 @@ Create the envs variable
 # lakeFS Config
 # **********************
 - name: LAKEFS_SERVER_ENDPOINT_URL
-  value: {{ .Values.global.envs.serverEndpointUrl | default "https://lakefs.wenex.org" | quote }}
+  value: {{ .Values.global.envs.lakefs.serverEndpointUrl | default "https://lakefs.wenex.org" | quote }}
 - name: LAKEFS_CREDENTIALS_ACCESS_KEY_ID
-  value: {{ .Values.global.envs.credentialsAccessKeyId | quote }}
+  value: {{ .Values.global.envs.lakefs.credentialsAccessKeyId | quote }}
 - name: LAKEFS_CREDENTIALS_SECRET_ACCESS_KEY
-  value: {{ .Values.global.envs.credentialsSecretAccessKey | quote }}
+  value: {{ .Values.global.envs.lakefs.credentialsSecretAccessKey | quote }}
 # **********************
 # Kafka Config
 # **********************
 - name: KAFKA_BOOTSTRAP_SERVERS
-  value: {{ .Values.global.envs.bootstrapServers | default "wenex-kafka-bootstrap.kafka.svc.cluster.local:9092" | quote }}
+  value: {{ .Values.global.envs.kafka.bootstrapServers | default "wenex-kafka-bootstrap.kafka.svc.cluster.local:9092" | quote }}
 # **********************
 # Postgres Config
 # **********************
 - name: PG_DB
-  value: {{ .Values.global.envs.db | default "lakefs" | quote }}
+  value: {{ .Values.global.envs.postgres.db | default "lakefs" | quote }}
 - name: PG_HOST
-  value: {{ .Values.global.envs.host | default "postgres-cluster-rw.cnpg-system.svc.cluster.local" | quote }}
+  value: {{ .Values.global.envs.postgres.host | default "postgres-cluster-rw.cnpg-system.svc.cluster.local" | quote }}
 - name: PG_PORT
-  value: {{ .Values.global.envs.port | default "5432" | quote }}
+  value: {{ .Values.global.envs.postgres.port | default "5432" | quote }}
 - name: PG_USER
-  value: {{ .Values.global.envs.user | default "lakefs" | quote }}
+  value: {{ .Values.global.envs.postgres.user | default "lakefs" | quote }}
 - name: PG_PASSWORD
-  value: {{ .Values.global.envs.password | default "lakefs" | quote }}
+  value: {{ .Values.global.envs.postgres.password | default "lakefs" | quote }}
 # **********************
 # Redis Config
 # **********************
 - name: REDIS_PREFIX
-  value: {{ .Values.global.envs.prefix | default "mlops" | quote }}
+  value: {{ .Values.global.envs.redis.prefix | default "mlops" | quote }}
 - name: REDIS_PORT
-  value: {{ .Values.global.envs.port | default "6379" | quote }}
+  value: {{ .Values.global.envs.redis.port | default "6379" | quote }}
 - name: REDIS_HOST
-  value: {{ .Values.global.envs.host | default "redis-stack-master.redis.svc.cluster.local" | quote }}
+  value: {{ .Values.global.envs.redis.host | default "redis-stack-master.redis.svc.cluster.local" | quote }}
 - name: REDIS_PASSWORD
-  value: {{ .Values.global.envs.password | quote }}
+  value: {{ .Values.global.envs.redis.password | quote }}
 # **********************
 # Celery Config
 # **********************
 - name: CELERY_BROKER
-  value: {{ .Values.global.envs.broker | default "redis://redis-stack-master.redis.svc.cluster.local:6379/0" | quote }}
+  value: {{ .Values.global.envs.celery.broker | default "redis://redis-stack-master.redis.svc.cluster.local:6379/0" | quote }}
 - name: CELERY_BACKEND
-  value: {{ .Values.global.envs.backend | default "redis://redis-stack-master.redis.svc.cluster.local:6379/0" | quote }}
+  value: {{ .Values.global.envs.celery.backend | default "redis://redis-stack-master.redis.svc.cluster.local:6379/0" | quote }}
 # **********************
 # Mongodb Config
 # **********************
 - name: MONGO_URI
-  value: {{ .Values.global.envs.uri | default "mongodb://lakefs:lakefs@psmdb-server-psmdb-db-rs0.mongodb.svc.cluster.local/?replicaSet=rs0&authSource=admin" | quote }}
+  value: {{ .Values.global.envs.mongodb.uri | default "mongodb://lakefs:lakefs@psmdb-server-psmdb-db-rs0.mongodb.svc.cluster.local/?replicaSet=rs0&authSource=admin" | quote }}
 {{- end }}

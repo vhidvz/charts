@@ -57,7 +57,7 @@ global:
     # **********************
     # Mongodb Config
     # **********************
-    mongo:
+    mongodb:
       uri: "mongodb://lakefs:lakefs@psmdb-server-psmdb-db-rs0.mongodb.svc.cluster.local/?replicaSet=rs0&authSource=admin"
 # **********************
 # Sub Charts
