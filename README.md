@@ -7,7 +7,7 @@ This repository hosts Helm charts for deploying Wenex to Kubernetes clusters.
 3. Update the Helm repository index using:
 
 ```sh
-helm package mlops && helm repo index .
+helm package airflow && helm package mlops && helm repo index .
 ```
 
 ## Contributing
