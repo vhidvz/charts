@@ -3,7 +3,31 @@ entries:
   mlops:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-01-27T10:45:03.376669503+03:30"
+    created: "2026-02-02T14:28:51.008458718+03:30"
+    dependencies:
+    - condition: beat.enabled
+      name: beat
+      repository: file://charts/beat
+      version: 1.0.0
+    - condition: flower.enabled
+      name: flower
+      repository: file://charts/flower
+      version: 1.0.0
+    - condition: workers.enabled
+      name: workers
+      repository: file://charts/workers
+      version: 1.0.0
+    description: A Helm chart for Kubernetes
+    digest: 75dd8eba93b7bafca1a49eedd87ba9d5c1d2ce1b5dc3e6d4b562dca6bee87d8c
+    icon: https://avatars.githubusercontent.com/u/124876522?s=200&v=4
+    name: mlops
+    type: application
+    urls:
+    - mlops-1.0.2.tgz
+    version: 1.0.2
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-02-02T14:28:51.007982853+03:30"
     dependencies:
     - condition: beat.enabled
       name: beat
@@ -27,7 +51,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-01-27T10:45:03.375800935+03:30"
+    created: "2026-02-02T14:28:51.007505796+03:30"
     dependencies:
     - condition: beat.enabled
       name: beat
@@ -49,4 +73,4 @@ entries:
     urls:
     - mlops-1.0.0.tgz
     version: 1.0.0
-generated: "2026-01-27T10:45:03.374761332+03:30"
+generated: "2026-02-02T14:28:51.006863458+03:30"
