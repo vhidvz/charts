@@ -1,4 +1,5 @@
-This repository hosts Helm charts for deploying Wenex to Kubernetes clusters.
+This repository hosts vhidvz's own Helm charts — `airflow` and `mlops` — for Kubernetes clusters
+(the Wenex platform's charts live in `wenex-org/charts`).
 
 ## Getting Started
 
